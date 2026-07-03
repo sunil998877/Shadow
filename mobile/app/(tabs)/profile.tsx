@@ -131,27 +131,30 @@ const ProfileTab = () => {
               <Text style={styles.sectionTitle}>{section.title}</Text>
               <View style={styles.sectionCard}>
                 {section.items.map((item, index) => (
-                  <Pressable
-                    key={item.label}
-                    style={({ pressed }) => [
-                      styles.menuItem,
-                      index < section.items.length - 1 && styles.menuItemBorder,
-                      pressed && styles.menuItemPressed,
-                    ]}
-                  >
-                    <View
-                      style={[
-                        styles.menuIconBox,
-                        { backgroundColor: `${item.color}1A` },
-                      ]}
-                    >
-                      <Ionicons name={item.icon as any} size={20} color={item.color} />
-                    </View>
-                    <Text style={styles.menuLabel}>{item.label}</Text>
-                    {item.value && (
-                      <Text style={styles.menuValue}>{item.value}</Text>
+                  <Pressable key={item.label}>
+                    {({ pressed }) => (
+                      <View
+                        style={[
+                          styles.menuItem,
+                          index < section.items.length - 1 && styles.menuItemBorder,
+                          pressed && styles.menuItemPressed,
+                        ]}
+                      >
+                        <View
+                          style={[
+                            styles.menuIconBox,
+                            { backgroundColor: `${item.color}1A` },
+                          ]}
+                        >
+                          <Ionicons name={item.icon as any} size={20} color={item.color} />
+                        </View>
+                        <Text style={styles.menuLabel}>{item.label}</Text>
+                        {item.value && (
+                          <Text style={styles.menuValue}>{item.value}</Text>
+                        )}
+                        <Ionicons name="chevron-forward" size={16} color="#3A5080" />
+                      </View>
                     )}
-                    <Ionicons name="chevron-forward" size={16} color="#3A5080" />
                   </Pressable>
                 ))}
               </View>
@@ -159,14 +162,15 @@ const ProfileTab = () => {
           ))}
 
           {/* Logout Button */}
-          <Pressable
-            style={({ pressed }) => [styles.logoutBtn, pressed && { opacity: 0.75 }]}
-            onPress={() => signOut()}
-          >
-            <View style={styles.logoutBtnInner}>
-              <Ionicons name="log-out-outline" size={20} color="#EF4444" />
-              <Text style={styles.logoutText}>Log Out</Text>
-            </View>
+          <Pressable onPress={() => signOut()}>
+            {({ pressed }) => (
+              <View style={[styles.logoutBtn, pressed && { opacity: 0.75 }]}>
+                <View style={styles.logoutBtnInner}>
+                  <Ionicons name="log-out-outline" size={20} color="#EF4444" />
+                  <Text style={styles.logoutText}>Log Out</Text>
+                </View>
+              </View>
+            )}
           </Pressable>
 
           <Text style={styles.versionText}>AdoTalk v1.0.0</Text>

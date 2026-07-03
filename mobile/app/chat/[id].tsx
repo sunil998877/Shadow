@@ -146,7 +146,11 @@ const ChatDetailScreen = () => {
   };
 
   const handleSendImage = async () => {
-    if (!pendingImage || !chatId || !currentUser || !isConnected || isUploadingImage) return;
+    if (!pendingImage || !chatId || !currentUser || isUploadingImage) return;
+    if (!isConnected) {
+      Alert.alert("Connecting to Server", "Please wait while we establish connection to the chat server.");
+      return;
+    }
     setIsSending(true);
     try {
       const imageUrl = await uploadImage(pendingImage.base64);
@@ -196,7 +200,11 @@ const ChatDetailScreen = () => {
       void handleSendImage();
       return;
     }
-    if (!messageText.trim() || isSending || !isConnected || !currentUser || !chatId) return;
+    if (!messageText.trim() || isSending || !currentUser || !chatId) return;
+    if (!isConnected) {
+      Alert.alert("Connecting to Server", "Please wait while we establish connection to the chat server.");
+      return;
+    }
     if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
     sendTyping(chatId, false);
     setIsSending(true);
@@ -212,7 +220,7 @@ const ChatDetailScreen = () => {
   };
 
   const canSend =
-    Boolean(pendingImage || messageText.trim()) && !isSending && !isUploadingImage && isConnected;
+    Boolean(pendingImage || messageText.trim()) && !isSending && !isUploadingImage;
 
   if (!chatId) {
     return (
@@ -233,11 +241,12 @@ const ChatDetailScreen = () => {
         {/* ── Header ── */}
         <View style={styles.header}>
           {/* Back button */}
-          <Pressable
-            style={({ pressed }) => [styles.headerBtn, pressed && { opacity: 0.7 }]}
-            onPress={handleGoBack}
-          >
-            <Ionicons name="arrow-back" size={20} color="#2979FF" />
+          <Pressable onPress={handleGoBack}>
+            {({ pressed }) => (
+              <View style={[styles.headerBtn, pressed && { opacity: 0.7 }]}>
+                <Ionicons name="arrow-back" size={20} color="#2979FF" />
+              </View>
+            )}
           </Pressable>
 
           {/* Avatar + Name */}
@@ -270,20 +279,26 @@ const ChatDetailScreen = () => {
           {/* Call buttons */}
           <View style={styles.headerActions}>
             <Pressable
-              style={({ pressed }) => [styles.headerBtn, pressed && { opacity: 0.7 }]}
               onPress={() => handleStartCall(false)}
               accessibilityRole="button"
               accessibilityLabel="Voice call"
             >
-              <Ionicons name="call-outline" size={19} color="#2979FF" />
+              {({ pressed }) => (
+                <View style={[styles.headerBtn, pressed && { opacity: 0.7 }]}>
+                  <Ionicons name="call-outline" size={19} color="#2979FF" />
+                </View>
+              )}
             </Pressable>
             <Pressable
-              style={({ pressed }) => [styles.headerBtn, pressed && { opacity: 0.7 }]}
               onPress={() => handleStartCall(true)}
               accessibilityRole="button"
               accessibilityLabel="Video call"
             >
-              <Ionicons name="videocam-outline" size={20} color="#2979FF" />
+              {({ pressed }) => (
+                <View style={[styles.headerBtn, pressed && { opacity: 0.7 }]}>
+                  <Ionicons name="videocam-outline" size={20} color="#2979FF" />
+                </View>
+              )}
             </Pressable>
           </View>
         </View>
@@ -357,13 +372,16 @@ const ChatDetailScreen = () => {
             <View style={styles.inputRow}>
               {/* Attach */}
               <Pressable
-                style={({ pressed }) => [styles.attachBtn, pressed && { opacity: 0.6 }]}
                 onPress={handlePickImage}
                 disabled={isSending || isUploadingImage || !isConnected}
                 accessibilityRole="button"
                 accessibilityLabel="Attach photo"
               >
-                <Ionicons name="add" size={24} color="#4A6080" />
+                {({ pressed }) => (
+                  <View style={[styles.attachBtn, pressed && { opacity: 0.6 }]}>
+                    <Ionicons name="add" size={24} color="#4A6080" />
+                  </View>
+                )}
               </Pressable>
 
               {/* Text input */}
@@ -387,18 +405,27 @@ const ChatDetailScreen = () => {
                 onPress={handleSend}
                 disabled={!canSend}
               >
-                {canSend && (
+                {canSend ? (
                   <LinearGradient
                     colors={["#1565C0", "#2979FF"]}
-                    style={StyleSheet.absoluteFillObject}
+                    style={styles.sendBtnGradient}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 1 }}
-                  />
-                )}
-                {isSending || isUploadingImage ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  >
+                    {isSending || isUploadingImage ? (
+                      <ActivityIndicator size="small" color="#FFFFFF" />
+                    ) : (
+                      <Ionicons name="send" size={17} color="#FFFFFF" />
+                    )}
+                  </LinearGradient>
                 ) : (
-                  <Ionicons name="send" size={17} color={canSend ? "#FFFFFF" : "#3A5080"} />
+                  <>
+                    {isSending || isUploadingImage ? (
+                      <ActivityIndicator size="small" color="#FFFFFF" />
+                    ) : (
+                      <Ionicons name="send" size={17} color="rgba(41, 121, 255, 0.4)" />
+                    )}
+                  </>
                 )}
               </Pressable>
             </View>
@@ -613,11 +640,18 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   sendBtnDisabled: {
-    backgroundColor: "rgba(41, 121, 255, 0.08)",
+    backgroundColor: "rgba(41, 121, 255, 0.04)",
     shadowOpacity: 0,
     elevation: 0,
     borderWidth: 1,
-    borderColor: "rgba(41,121,255,0.1)",
+    borderColor: "rgba(41, 121, 255, 0.15)",
+  },
+  sendBtnGradient: {
+    width: "100%",
+    height: "100%",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 14,
   },
 });
 

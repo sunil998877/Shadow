@@ -53,7 +53,7 @@ const ChatsTab = () => {
             <View style={styles.errorIconBox}>
               <Ionicons name="cloud-offline-outline" size={32} color="#EF4444" />
             </View>
-            <Text style={styles.errorTitle}>Couldn't load chats</Text>
+            <Text style={styles.errorTitle}>Couldn&apos;t load chats</Text>
             <Text style={styles.errorSubtitle}>Check your connection and try again</Text>
             <Pressable style={styles.retryBtn} onPress={() => refetch()}>
               <LinearGradient

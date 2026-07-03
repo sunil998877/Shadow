@@ -11,39 +11,40 @@ type UserItemProps = {
 
 function UserItem({ user, isOnline, onPress }: UserItemProps) {
   return (
-    <Pressable
-      style={({ pressed }) => [styles.container, pressed && styles.pressed]}
-      onPress={onPress}
-    >
-      {/* Avatar */}
-      <View style={styles.avatarContainer}>
-        <Image
-          source={{ uri: user.avatar }}
-          style={styles.avatar}
-          contentFit="cover"
-        />
-        {isOnline && <View style={styles.onlineDot} />}
-      </View>
+    <Pressable onPress={onPress}>
+      {({ pressed }) => (
+        <View style={[styles.container, pressed && styles.pressed]}>
+          {/* Avatar */}
+          <View style={styles.avatarContainer}>
+            <Image
+              source={{ uri: user.avatar }}
+              style={styles.avatar}
+              contentFit="cover"
+            />
+            {isOnline && <View style={styles.onlineDot} />}
+          </View>
 
-      {/* Info */}
-      <View style={styles.info}>
-        <View style={styles.topRow}>
-          <Text style={styles.name} numberOfLines={1}>
-            {user.name}
-          </Text>
-          {isOnline && (
-            <View style={styles.onlineBadge}>
-              <View style={styles.onlineBadgeDot} />
-              <Text style={styles.onlineBadgeText}>Online</Text>
+          {/* Info */}
+          <View style={styles.info}>
+            <View style={styles.topRow}>
+              <Text style={styles.name} numberOfLines={1}>
+                {user.name}
+              </Text>
+              {isOnline && (
+                <View style={styles.onlineBadge}>
+                  <View style={styles.onlineBadgeDot} />
+                  <Text style={styles.onlineBadgeText}>Online</Text>
+                </View>
+              )}
             </View>
-          )}
-        </View>
-        <Text style={styles.email} numberOfLines={1}>
-          {user.email}
-        </Text>
-      </View>
+            <Text style={styles.email} numberOfLines={1}>
+              {user.email}
+            </Text>
+          </View>
 
-      <Ionicons name="chevron-forward" size={16} color="#3A5080" />
+          <Ionicons name="chevron-forward" size={16} color="#3A5080" />
+        </View>
+      )}
     </Pressable>
   );
 }

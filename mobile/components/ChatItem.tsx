@@ -25,64 +25,65 @@ const ChatItem = ({ chat, onPress }: { chat: Chat; onPress: () => void }) => {
   const isPhotoPreview = preview === "Photo";
 
   return (
-    <Pressable
-      style={({ pressed }) => [styles.container, pressed && styles.pressed]}
-      onPress={onPress}
-    >
-      {/* Avatar */}
-      <View style={styles.avatarContainer}>
-        <Image
-          source={participant.avatar}
-          style={styles.avatar}
-          contentFit="cover"
-        />
-        {isOnline && <View style={styles.onlineDot} />}
-      </View>
+    <Pressable onPress={onPress}>
+      {({ pressed }) => (
+        <View style={[styles.container, pressed && styles.pressed]}>
+          {/* Avatar */}
+          <View style={styles.avatarContainer}>
+            <Image
+              source={participant.avatar}
+              style={styles.avatar}
+              contentFit="cover"
+            />
+            {isOnline && <View style={styles.onlineDot} />}
+          </View>
 
-      {/* Content */}
-      <View style={styles.content}>
-        <View style={styles.topRow}>
-          <Text
-            style={[styles.name, hasUnread && styles.nameUnread]}
-            numberOfLines={1}
-          >
-            {participant.name}
-          </Text>
-          <Text style={styles.time}>
-            {chat.lastMessageAt
-              ? formatDistanceToNow(new Date(chat.lastMessageAt), { addSuffix: false })
-              : ""}
-          </Text>
-        </View>
-
-        <View style={styles.bottomRow}>
-          {isTyping ? (
-            <Text style={styles.typingText}>typing...</Text>
-          ) : (
-            <>
-              {isPhotoPreview && (
-                <Ionicons
-                  name="image-outline"
-                  size={13}
-                  color={hasUnread ? "#2979FF" : "#4A6080"}
-                  style={{ marginRight: 3 }}
-                />
-              )}
+          {/* Content */}
+          <View style={styles.content}>
+            <View style={styles.topRow}>
               <Text
-                style={[styles.preview, hasUnread && styles.previewUnread]}
+                style={[styles.name, hasUnread && styles.nameUnread]}
                 numberOfLines={1}
               >
-                {preview}
+                {participant.name}
               </Text>
-            </>
-          )}
-          {hasUnread && (
-            <View style={styles.unreadBadge}>
-              <Text style={styles.unreadText}>1</Text>
+              <Text style={styles.time}>
+                {chat.lastMessageAt
+                  ? formatDistanceToNow(new Date(chat.lastMessageAt), { addSuffix: false })
+                  : ""}
+              </Text>
             </View>
-          )}
+
+            <View style={styles.bottomRow}>
+              {isTyping ? (
+                <Text style={styles.typingText}>typing...</Text>
+              ) : (
+                <>
+                  {isPhotoPreview && (
+                    <Ionicons
+                      name="image-outline"
+                      size={13}
+                      color={hasUnread ? "#2979FF" : "#4A6080"}
+                      style={{ marginRight: 3 }}
+                    />
+                  )}
+                  <Text
+                    style={[styles.preview, hasUnread && styles.previewUnread]}
+                    numberOfLines={1}
+                  >
+                    {preview}
+                  </Text>
+                </>
+              )}
+              {hasUnread && (
+                <View style={styles.unreadBadge}>
+                  <Text style={styles.unreadText}>1</Text>
+                </View>
+              )}
+            </View>
+          </View>
         </View>
-      </View>
+      )}
     </Pressable>
   );
 };

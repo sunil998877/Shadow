@@ -38,18 +38,19 @@ function EmptyUI({
       {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
 
       {buttonLabel && onPressButton ? (
-        <Pressable
-          style={({ pressed }) => [styles.btnWrapper, pressed && { opacity: 0.85 }]}
-          onPress={onPressButton}
-        >
-          <LinearGradient
-            colors={["#1565C0", "#2979FF"]}
-            style={styles.btn}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-          >
-            <Text style={styles.btnText}>{buttonLabel}</Text>
-          </LinearGradient>
+        <Pressable onPress={onPressButton}>
+          {({ pressed }) => (
+            <View style={[styles.btnWrapper, pressed && { opacity: 0.85 }]}>
+              <LinearGradient
+                colors={["#1565C0", "#2979FF"]}
+                style={styles.btn}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+              >
+                <Text style={styles.btnText}>{buttonLabel}</Text>
+              </LinearGradient>
+            </View>
+          )}
         </Pressable>
       ) : null}
     </View>

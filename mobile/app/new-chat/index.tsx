@@ -55,11 +55,12 @@ const NewChatScreen = () => {
 
           {/* Header */}
           <View style={styles.header}>
-            <Pressable
-              style={({ pressed }) => [styles.closeBtn, pressed && { opacity: 0.7 }]}
-              onPress={() => router.back()}
-            >
-              <Ionicons name="close" size={18} color="#2979FF" />
+            <Pressable onPress={() => router.back()}>
+              {({ pressed }) => (
+                <View style={[styles.closeBtn, pressed && { opacity: 0.7 }]}>
+                  <Ionicons name="close" size={18} color="#2979FF" />
+                </View>
+              )}
             </Pressable>
             <View style={styles.headerText}>
               <Text style={styles.headerTitle}>New Chat</Text>

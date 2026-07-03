@@ -141,7 +141,7 @@ const AuthScreen = () => {
         <Animated.View
           entering={FadeIn.delay(300).duration(800)}
           style={styles.heroContainer}
-          className="relative bottom-24"
+
         >
           <Image
             source={require("../../assets/images/auth.png")}
@@ -168,83 +168,68 @@ const AuthScreen = () => {
         <Animated.View
           entering={FadeInUp.delay(700).duration(600).springify()}
           style={styles.authContainer}
-          className="flex justify-center items-center flex-row gap-2"
         >
-          <View className=" absolute  bottom-40 flex-row justify-between items-center gap-10">
+          <View style={styles.buttonsRow}>
             {/* GOOGLE BTN */}
             <Pressable
-              style={({ pressed }) => [
-                styles.googleBtn,
-                pressed && styles.btnPressed,
-              ]}
               disabled={isLoading}
+              style={{ flex: 1 }}
               accessibilityRole="button"
               accessibilityLabel="Continue with Google"
               onPress={() => !isLoading && handleSocialAuth("oauth_google")}
             >
-              {loadingStrategy === "oauth_google" ? (
-                <ActivityIndicator size="small" color="#1a1a1a" />
-              ) : (
-                <>
-
-                  <LinearGradient
-                    colors={["#2979FF", "#00E5FF"]}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 0 }}
-                    style={styles.gradientPill}
-                  >
-                    <View className="flex-row justify-center items-center gap-2  px-6 py-2">
+              {({ pressed }) => (
+                <View
+                  style={[
+                    styles.googleBtn,
+                    pressed && styles.btnPressed,
+                  ]}
+                >
+                  {loadingStrategy === "oauth_google" ? (
+                    <ActivityIndicator size="small" color="#1A1A1A" />
+                  ) : (
+                    <>
                       <Image
                         source={require("../../assets/images/google.png")}
                         style={{ width: 20, height: 20 }}
                         contentFit="contain"
                       />
-                      <Text style={styles.googleBtnText} >Google</Text>
-                    </View>
-                  </LinearGradient>
-
-
-                </>
+                      <Text style={styles.googleBtnText}>Google</Text>
+                    </>
+                  )}
+                </View>
               )}
             </Pressable>
 
             {/* APPLE BTN */}
             <Pressable
-              style={({ pressed }) => [
-                styles.appleBtn,
-                pressed && styles.btnPressed,
-              ]}
               disabled={isLoading}
+              style={{ flex: 1 }}
               accessibilityRole="button"
               accessibilityLabel="Continue with Apple"
               onPress={() => !isLoading && handleSocialAuth("oauth_apple")}
             >
-              {loadingStrategy === "oauth_apple" ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
-              ) : (
-                <>
-                  {/* <View className="flex-row justify-center items-center gap-2  px-5 py-2"> */}
-                  <LinearGradient
-                    colors={["#2979FF", "#00E5FF"]}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 0 }}
-                    style={styles.gradientPill}
-                  >
-                    <View className="flex-row justify-center items-center gap-2  px-7 py-2">
+              {({ pressed }) => (
+                <View
+                  style={[
+                    styles.appleBtn,
+                    pressed && styles.btnPressed,
+                  ]}
+                >
+                  {loadingStrategy === "oauth_apple" ? (
+                    <ActivityIndicator size="small" color="#FFFFFF" />
+                  ) : (
+                    <>
                       <Ionicons name="logo-apple" size={20} color="#FFFFFF" />
                       <Text style={styles.appleBtnText}>Apple</Text>
-                    </View>
-                  </LinearGradient>
-
-
-                  {/* </View> */}
-                </>
+                    </>
+                  )}
+                </View>
               )}
             </Pressable>
           </View>
 
-
-          <Text style={styles.termsText} className="relative bottom-7">
+          <Text style={styles.termsText}>
             By continuing, you agree to our{" "}
             <Text style={styles.termsLink}>Terms of Service</Text>
             {" & "}
@@ -371,39 +356,54 @@ const styles = StyleSheet.create({
   },
   authContainer: {
     paddingHorizontal: 24,
-    paddingBottom: 16,
+    paddingBottom: 24,
+    width: "100%",
+    alignItems: "center",
+  },
+  buttonsRow: {
+    flexDirection: "row",
+    width: "100%",
+    maxWidth: 340,
     gap: 12,
+    marginBottom: 16,
   },
   googleBtn: {
+    width: "100%",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 10,
     backgroundColor: "#FFFFFF",
-    paddingVertical: 16,
-    borderRadius: 16,
+    height: 52,
+    borderRadius: 26,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 6,
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    elevation: 3,
   },
   googleBtnText: {
-    color: "white",
+    color: "#1A1A1A",
     fontWeight: "700",
     fontSize: 15,
     letterSpacing: 0.3,
   },
   appleBtn: {
+    width: "100%",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 10,
-    backgroundColor: "rgba(41, 121, 255, 0.12)",
-    paddingVertical: 16,
-    borderRadius: 16,
+    backgroundColor: "#000000",
+    height: 52,
+    borderRadius: 26,
     borderWidth: 1,
-    borderColor: "rgba(41, 121, 255, 0.35)",
+    borderColor: "rgba(255, 255, 255, 0.15)",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    elevation: 3,
   },
   appleBtnText: {
     color: "#FFFFFF",
@@ -419,7 +419,6 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontSize: 11,
     color: "#4A6080",
-    marginTop: 4,
     lineHeight: 18,
   },
   termsLink: {

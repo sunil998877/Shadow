@@ -1,9 +1,23 @@
 import { useSSO } from "@clerk/clerk-expo";
-import { useState } from "react";
-import { Alert } from "react-native";
+import { useEffect, useState } from "react";
+import { Alert, Platform } from "react-native";
 import * as Linking from "expo-linking";
+import * as WebBrowser from "expo-web-browser";
+
+export const useWarmUpBrowser = () => {
+  useEffect(() => {
+    if (Platform.OS !== "android") return;
+    void WebBrowser.warmUpAsync();
+    return () => {
+      void WebBrowser.coolDownAsync();
+    };
+  }, []);
+};
+
+WebBrowser.maybeCompleteAuthSession();
 
 function useAuthSocial() {
+  useWarmUpBrowser();
   const [loadingStrategy, setLoadingStrategy] = useState<string | null>(null);
   const { startSSOFlow } = useSSO();
 
@@ -12,7 +26,7 @@ function useAuthSocial() {
     setLoadingStrategy(strategy);
 
     try {
-      const redirectUrl = Linking.createURL("/(auth)/sso-callback");
+      const redirectUrl = Linking.createURL("/");
       const { createdSessionId, setActive } = await startSSOFlow({ strategy, redirectUrl });
       if (!createdSessionId || !setActive) {
         const provider = strategy === "oauth_google" ? "Google" : "Apple";
