@@ -30,9 +30,6 @@ app.use(clerkMiddleware());
 
 app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
 
-app.get("/health", (req, res) => {
-  res.json({ status: "ok", message: "Server is running" });
-});
 
 app.use("/api/auth", authRoutes);
 app.use("/api/chats", chatRoutes);
