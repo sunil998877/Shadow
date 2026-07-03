@@ -406,18 +406,19 @@ const ChatDetailScreen = () => {
                 disabled={!canSend}
               >
                 {canSend ? (
-                  <LinearGradient
-                    colors={["#1565C0", "#2979FF"]}
-                    style={styles.sendBtnGradient}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 1 }}
-                  >
+                  <>
+                    <LinearGradient
+                      colors={["#1565C0", "#2979FF"]}
+                      style={StyleSheet.absoluteFillObject}
+                      start={{ x: 0, y: 0 }}
+                      end={{ x: 1, y: 1 }}
+                    />
                     {isSending || isUploadingImage ? (
                       <ActivityIndicator size="small" color="#FFFFFF" />
                     ) : (
                       <Ionicons name="send" size={17} color="#FFFFFF" />
                     )}
-                  </LinearGradient>
+                  </>
                 ) : (
                   <>
                     {isSending || isUploadingImage ? (
@@ -645,13 +646,6 @@ const styles = StyleSheet.create({
     elevation: 0,
     borderWidth: 1,
     borderColor: "rgba(41, 121, 255, 0.15)",
-  },
-  sendBtnGradient: {
-    width: "100%",
-    height: "100%",
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 14,
   },
 });
 
