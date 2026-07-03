@@ -1,6 +1,6 @@
 import type { User } from "@/types";
 import { Image } from "expo-image";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, Text, View, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 type UserItemProps = {
@@ -12,40 +12,124 @@ type UserItemProps = {
 function UserItem({ user, isOnline, onPress }: UserItemProps) {
   return (
     <Pressable
-      className="flex-row items-center p-3 mb-2 bg-surface-card rounded-2xl border border-surface-light active:opacity-80"
+      style={({ pressed }) => [styles.container, pressed && styles.pressed]}
       onPress={onPress}
     >
-      <View className="relative">
+      {/* Avatar */}
+      <View style={styles.avatarContainer}>
         <Image
           source={{ uri: user.avatar }}
-          style={{ width: 48, height: 48, borderRadius: 24 }}
+          style={styles.avatar}
           contentFit="cover"
         />
-        {isOnline && (
-          <View className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-surface-card" />
-        )}
+        {isOnline && <View style={styles.onlineDot} />}
       </View>
 
-      <View className="flex-1 ml-3">
-        <View className="flex-row items-center justify-between gap-2">
-          <Text className="text-foreground font-semibold flex-1" numberOfLines={1}>
+      {/* Info */}
+      <View style={styles.info}>
+        <View style={styles.topRow}>
+          <Text style={styles.name} numberOfLines={1}>
             {user.name}
           </Text>
           {isOnline && (
-            <View className="flex-row items-center gap-1 bg-green-500/15 px-2 py-0.5 rounded-full">
-              <View className="w-1.5 h-1.5 bg-green-500 rounded-full" />
-              <Text className="text-[10px] text-green-500 font-medium">Online</Text>
+            <View style={styles.onlineBadge}>
+              <View style={styles.onlineBadgeDot} />
+              <Text style={styles.onlineBadgeText}>Online</Text>
             </View>
           )}
         </View>
-        <Text className="text-xs text-muted-foreground mt-1" numberOfLines={1}>
+        <Text style={styles.email} numberOfLines={1}>
           {user.email}
         </Text>
       </View>
 
-      <Ionicons name="chevron-forward" size={18} color="#6B6B70" />
+      <Ionicons name="chevron-forward" size={16} color="#3A5080" />
     </Pressable>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    marginBottom: 8,
+    backgroundColor: "#0F1A2E",
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: "rgba(41, 121, 255, 0.1)",
+    gap: 12,
+  },
+  pressed: {
+    opacity: 0.75,
+    backgroundColor: "#121E34",
+  },
+  avatarContainer: {
+    position: "relative",
+  },
+  avatar: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    borderWidth: 2,
+    borderColor: "rgba(41, 121, 255, 0.2)",
+  },
+  onlineDot: {
+    position: "absolute",
+    bottom: 1,
+    right: 1,
+    width: 12,
+    height: 12,
+    backgroundColor: "#10B981",
+    borderRadius: 6,
+    borderWidth: 2,
+    borderColor: "#0F1A2E",
+  },
+  info: {
+    flex: 1,
+  },
+  topRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+  },
+  name: {
+    color: "#FFFFFF",
+    fontSize: 15,
+    fontWeight: "600",
+    flex: 1,
+  },
+  onlineBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    backgroundColor: "rgba(16, 185, 129, 0.12)",
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: "rgba(16, 185, 129, 0.2)",
+  },
+  onlineBadgeDot: {
+    width: 5,
+    height: 5,
+    borderRadius: 2.5,
+    backgroundColor: "#10B981",
+  },
+  onlineBadgeText: {
+    fontSize: 10,
+    color: "#10B981",
+    fontWeight: "700",
+    letterSpacing: 0.3,
+  },
+  email: {
+    color: "#4A6080",
+    fontSize: 12,
+    marginTop: 3,
+    fontWeight: "400",
+  },
+});
 
 export default UserItem;

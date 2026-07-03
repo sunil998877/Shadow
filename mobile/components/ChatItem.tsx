@@ -1,6 +1,6 @@
 import { Chat } from "@/types";
 import { Image } from "expo-image";
-import { View, Text, Pressable } from "react-native";
+import { View, Text, Pressable, StyleSheet } from "react-native";
 import { formatDistanceToNow } from "date-fns";
 import { Ionicons } from "@expo/vector-icons";
 import { useSocketStore } from "@/lib/socket";
@@ -26,58 +26,166 @@ const ChatItem = ({ chat, onPress }: { chat: Chat; onPress: () => void }) => {
 
   return (
     <Pressable
-      className="flex-row items-center p-3 mb-2 bg-surface-card rounded-2xl border border-surface-light active:opacity-80"
+      style={({ pressed }) => [styles.container, pressed && styles.pressed]}
       onPress={onPress}
     >
-      <View className="relative">
+      {/* Avatar */}
+      <View style={styles.avatarContainer}>
         <Image
           source={participant.avatar}
-          style={{ width: 54, height: 54, borderRadius: 27 }}
+          style={styles.avatar}
           contentFit="cover"
         />
-        {isOnline && (
-          <View className="absolute bottom-0 right-0 size-3.5 bg-green-500 rounded-full border-2 border-surface-card" />
-        )}
+        {isOnline && <View style={styles.onlineDot} />}
       </View>
 
-      <View className="flex-1 ml-3">
-        <View className="flex-row items-center justify-between gap-2">
+      {/* Content */}
+      <View style={styles.content}>
+        <View style={styles.topRow}>
           <Text
-            className={`text-base font-semibold flex-1 ${hasUnread ? "text-primary" : "text-foreground"}`}
+            style={[styles.name, hasUnread && styles.nameUnread]}
             numberOfLines={1}
           >
             {participant.name}
           </Text>
-          <Text className="text-[11px] text-subtle-foreground">
+          <Text style={styles.time}>
             {chat.lastMessageAt
               ? formatDistanceToNow(new Date(chat.lastMessageAt), { addSuffix: false })
               : ""}
           </Text>
         </View>
 
-        <View className="flex-row items-center mt-1 gap-1.5">
+        <View style={styles.bottomRow}>
           {isTyping ? (
-            <Text className="text-sm text-primary italic flex-1">typing...</Text>
+            <Text style={styles.typingText}>typing...</Text>
           ) : (
             <>
               {isPhotoPreview && (
-                <Ionicons name="image-outline" size={14} color={hasUnread ? "#F4A261" : "#6B6B70"} />
+                <Ionicons
+                  name="image-outline"
+                  size={13}
+                  color={hasUnread ? "#2979FF" : "#4A6080"}
+                  style={{ marginRight: 3 }}
+                />
               )}
               <Text
-                className={`text-sm flex-1 ${hasUnread ? "text-foreground font-medium" : "text-muted-foreground"}`}
+                style={[styles.preview, hasUnread && styles.previewUnread]}
                 numberOfLines={1}
               >
                 {preview}
               </Text>
             </>
           )}
-          {hasUnread && <View className="min-w-[20px] h-5 px-1.5 bg-primary rounded-full items-center justify-center">
-            <Text className="text-[10px] font-bold text-surface-dark">1</Text>
-          </View>}
+          {hasUnread && (
+            <View style={styles.unreadBadge}>
+              <Text style={styles.unreadText}>1</Text>
+            </View>
+          )}
         </View>
       </View>
     </Pressable>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    marginBottom: 8,
+    backgroundColor: "#0F1A2E",
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: "rgba(41, 121, 255, 0.1)",
+  },
+  pressed: {
+    opacity: 0.75,
+    backgroundColor: "#121E34",
+  },
+  avatarContainer: {
+    position: "relative",
+  },
+  avatar: {
+    width: 54,
+    height: 54,
+    borderRadius: 27,
+    borderWidth: 2,
+    borderColor: "rgba(41, 121, 255, 0.2)",
+  },
+  onlineDot: {
+    position: "absolute",
+    bottom: 1,
+    right: 1,
+    width: 13,
+    height: 13,
+    backgroundColor: "#10B981",
+    borderRadius: 6.5,
+    borderWidth: 2,
+    borderColor: "#0F1A2E",
+  },
+  content: {
+    flex: 1,
+    marginLeft: 12,
+  },
+  topRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+  },
+  name: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: "#FFFFFF",
+    flex: 1,
+  },
+  nameUnread: {
+    color: "#6B9FFF",
+    fontWeight: "700",
+  },
+  time: {
+    fontSize: 11,
+    color: "#3A5080",
+    fontWeight: "500",
+  },
+  bottomRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 4,
+    gap: 2,
+  },
+  preview: {
+    fontSize: 13,
+    color: "#4A6080",
+    flex: 1,
+    fontWeight: "400",
+  },
+  previewUnread: {
+    color: "#8FA8C8",
+    fontWeight: "600",
+  },
+  typingText: {
+    fontSize: 13,
+    color: "#2979FF",
+    fontStyle: "italic",
+    flex: 1,
+    fontWeight: "500",
+  },
+  unreadBadge: {
+    minWidth: 20,
+    height: 20,
+    paddingHorizontal: 6,
+    backgroundColor: "#2979FF",
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  unreadText: {
+    fontSize: 10,
+    fontWeight: "800",
+    color: "#FFFFFF",
+  },
+});
 
 export default ChatItem;

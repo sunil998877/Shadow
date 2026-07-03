@@ -27,17 +27,17 @@ export function AnimatedOrb({ colors, size, initialX, initialY, duration }: Anim
 
     translateX.value = withRepeat(
       withSequence(
-        withTiming(30, { duration, easing }),
-        withTiming(-30, { duration, easing }),
+        withTiming(35, { duration, easing }),
+        withTiming(-35, { duration, easing }),
         withTiming(0, { duration, easing })
       ),
-      -1 // infinite
+      -1
     );
 
     translateY.value = withRepeat(
       withSequence(
-        withTiming(-20, { duration: duration * 0.8, easing }),
-        withTiming(20, { duration: duration * 0.8, easing }),
+        withTiming(-25, { duration: duration * 0.8, easing }),
+        withTiming(25, { duration: duration * 0.8, easing }),
         withTiming(0, { duration: duration * 0.8, easing })
       ),
       -1
@@ -45,8 +45,8 @@ export function AnimatedOrb({ colors, size, initialX, initialY, duration }: Anim
 
     scale.value = withRepeat(
       withSequence(
-        withTiming(1.1, { duration: duration * 1.2, easing }),
-        withTiming(0.9, { duration: duration * 1.2, easing }),
+        withTiming(1.15, { duration: duration * 1.2, easing }),
+        withTiming(0.88, { duration: duration * 1.2, easing }),
         withTiming(1, { duration: duration * 1.2, easing })
       ),
       -1
@@ -78,7 +78,7 @@ export function AnimatedOrb({ colors, size, initialX, initialY, duration }: Anim
           width: size,
           height: size,
           borderRadius: size / 2,
-          opacity: 0.6,
+          opacity: 0.45,
         }}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}

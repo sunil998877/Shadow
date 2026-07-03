@@ -8,12 +8,25 @@ import PushNotificationManager from "@/components/PushNotificationManager";
 import { StatusBar } from "expo-status-bar";
 import SocketConnection from "@/components/SocketConnection";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { useState } from "react";
+import { SplashScreenAnimated } from "@/components/SplashScreen";
 
 const queryClient = new QueryClient();
 
 const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY!;
 
 export default function RootLayout() {
+  const [splashDone, setSplashDone] = useState(false);
+
+  if (!splashDone) {
+    return (
+      <SafeAreaProvider>
+        <StatusBar style="light" />
+        <SplashScreenAnimated onAnimationComplete={() => setSplashDone(true)} />
+      </SafeAreaProvider>
+    );
+  }
+
   return (
     <SafeAreaProvider>
       <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>
